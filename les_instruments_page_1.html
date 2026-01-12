@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>La Guitarra - Archives du Fado</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="shortcut icon" href="./images/LOGO.png" />
+    <style>
+      /* --- AJUSTEMENTS DE MISE EN PAGE --- */
+
+      nav a {
+        font-size: 16px !important;
+      }
+
+      .header-fixe {
+        width: 100%;
+        height: 450px;
+        overflow: hidden;
+      }
+
+      .header-fixe img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      h1,
+      h2 {
+        text-align: left !important;
+        margin-left: 8% !important;
+        color: #7c3f2a;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      h1 {
+        margin-top: 50px;
+        font-size: 2.8em;
+      }
+      h2 {
+        margin-top: 60px;
+        font-size: 2.2em;
+      }
+
+      .section-texte {
+        max-width: 850px;
+        margin-left: 8%;
+        margin-right: 8%;
+        margin-bottom: 40px;
+        line-height: 1.8;
+        font-size: 1.15rem;
+        text-align: left;
+        color: #444;
+      }
+
+      /* --- EFFETS SUR LES IMAGES --- */
+      .zone-image-archive {
+        width: 100%;
+        height: 400px;
+        background-color: rgba(124, 63, 42, 0.05);
+        border: 1px solid rgba(124, 63, 42, 0.2);
+        border-radius: 8px;
+        overflow: hidden;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .zone-image-archive img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      /* Effet de zoom fluide au survol */
+      .zone-image-archive:hover img {
+        transform: scale(1.1);
+      }
+
+      .image-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        width: 84%;
+        max-width: 1000px;
+        margin: 50px auto;
+      }
+
+      @media (min-width: 768px) {
+        .image-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      /* --- SYSTÈME DE VISIONNEUSE (LIGHTBOX) --- */
+      .lightbox {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.95);
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+      }
+
+      .lightbox:target {
+        display: flex;
+      }
+
+      .lightbox img {
+        max-width: 85%;
+        max-height: 75%;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        border: 2px solid #7c3f2a;
+      }
+
+      .lightbox .copyright {
+        color: #ddd;
+        margin-top: 20px;
+        font-family: "Segoe UI", sans-serif;
+        font-style: italic;
+        text-align: center;
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        color: white;
+        font-size: 50px;
+        text-decoration: none;
+        font-weight: 200;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="header-fixe">
+      <img
+        src="images/Bandeau la guitarra.png"
+        alt="La Guitarra Portuguesa, emblème du Fado"
+      />
+    </div>
+
+    <nav>
+      <ul>
+        <li>
+          <a href="index.html"><strong>Accueil</strong></a>
+        </li>
+        <li>
+          <a href="les_origines_du_fado_page_1.html"
+            ><strong>Histoire du Fado</strong></a
+          >
+          <ul>
+            <li>
+              <a href="les_origines_du_fado_page_1.html"
+                >Les origines du Fado</a
+              >
+            </li>
+            <li>
+              <a href="les_origines_du_fado_page_2.html"
+                >Le Fado populaire de Lisbonne</a
+              >
+            </li>
+            <li>
+              <a href="les_origines_du_fado_page_3.html"
+                >De la rue à la scène</a
+              >
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="poesie_et_emotions_page_1.html"
+            ><strong>Poésie et Émotions</strong></a
+          >
+          <ul>
+            <li>
+              <a href="poesie_et_emotions_page_1.html"
+                >Le ton du Fado : l'art de la Saudade</a
+              >
+            </li>
+            <li>
+              <a href="poesie_et_emotions_page_2.html"
+                >Le rôle du chant et de l'interprétation</a
+              >
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="les_instruments_page_1.html"
+            ><strong>Les Instruments</strong></a
+          >
+          <ul>
+            <li>
+              <a href="les_instruments_page_1.html"
+                >La guitarra: emblème du Fado</a
+              >
+            </li>
+            <li>
+              <a href="les_instruments_page_2.html"
+                >La viola et les autres instruments d'accompagnement</a
+              >
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="archives_et_patrimoine_page_1.html"
+            ><strong>Archives et Patrimoine</strong></a
+          >
+          <ul>
+            <li>
+              <a href="archives_et_patrimoine_page_1.html"
+                >Le Fado au fil du temps : petit voyage à travers l'histoire des
+                images</a
+              >
+            </li>
+            <li>
+              <a href="archives_et_patrimoine_page_2.html"
+                >Échos du Fado : une immersion sonore</a
+              >
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="preservation_de_la_memoire_page_1.html"
+            ><strong>Préservation de la mémoire</strong></a
+          >
+          <ul>
+            <li>
+              <a href="preservation_de_la_memoire_page_1.html"
+                >Objets et costumes des fadistas</a
+              >
+            </li>
+            <li>
+              <a href="preservation_de_la_memoire_page_2.html"
+                >Musée du Fado, Lisbonne</a
+              >
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="source_et_contact_page_1.html"
+            ><strong>Sources / Contact</strong></a
+          >
+          <ul>
+            <li><a href="source_et_contact_page_1.html">Bibliographie</a></li>
+            <li><a href="source_et_contact_page_2.html">Liens utiles</a></li>
+            <li><a href="source_et_contact_page_3.html">Me contacter</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <main>
+      <h1>La Guitarra Portuguesa : L'emblème du Fado</h1>
+      <div class="section-texte">
+        <p>
+          Instrument emblématique et véritable cœur battant du Fado, la Guitarra
+          Portuguesa est bien plus qu'une simple guitare : c'est la voix
+          mélancolique et raffinée qui tisse la trame sonore de ce chant
+          national. Avec sa forme distinctive en poire, ses douze cordes
+          métalliques réparties en six chœurs et son mécanisme de cheville
+          unique, elle se distingue radicalement de la guitare classique. Son
+          timbre cristallin et sa résonance prolongée sont instantanément
+          reconnaissables, évoquant à la fois la douceur et le déchirement, la
+          nostalgie et l'espoir.
+        </p>
+        <p>
+          Ses origines sont sujettes à débat, mais elle serait une évolution des
+          cithares médiévales et des guitares anglaises du XVIIIe siècle,
+          profondément enracinée dans la culture lusitanienne. La Guitarra ne se
+          contente pas d'accompagner le fadiste ; elle dialogue avec lui, répond
+          à ses plaintes et exalte ses émotions. Chaque musicien, le "tocador de
+          guitarra", est un virtuose capable de broder des arabesques complexes
+          et des contre-chants qui enrichissent la mélodie vocale.
+        </p>
+      </div>
+
+      <div class="image-grid">
+        <a href="#img1" class="zone-image-archive">
+          <img
+            src="images/instrument et musicien.jpg"
+            alt="Guitarra Portuguesa ancienne"
+          />
+        </a>
+        <a href="#img2" class="zone-image-archive">
+          <img src="images/Instru.jpg" alt="Détail du corps d'une guitarra" />
+        </a>
+      </div>
+
+      <div class="section-texte">
+        <p>
+          Le répertoire de la Guitarra est immense et varié, allant des thèmes
+          traditionnels transmis de génération en génération aux créations
+          contemporaines. Elle est l'instrument de prédilection pour exprimer la
+          "saudade", cette intraduisible mélancolie portugaise, mais aussi la
+          joie, l'amour ou la déception. La manière dont le musicien pince les
+          cordes, avec l'ongle du pouce et l'index de la main droite, façonne
+          une sonorité unique, pleine de nuances et de délicatesse.
+        </p>
+        <p>
+          Au fil des décennies, des maîtres de la Guitarra comme Artur Paredes
+          ou Carlos Paredes, son fils, ont élevé cet instrument au rang d'icône,
+          développant des techniques de jeu complexes et explorant de nouvelles
+          harmonies. Leurs compositions instrumentales, sans chant, témoignent
+          de la capacité de la Guitarra à porter à elle seule toute la charge
+          émotionnelle du Fado. Elle n'est pas seulement un accompagnement ;
+          elle est une voix à part entière, racontant les histoires du Portugal,
+          de ses ports, de ses âmes voyageuses et de ses cœurs solitaires.
+        </p>
+      </div>
+
+      <div class="image-grid">
+        <a href="#img3" class="zone-image-archive">
+          <img
+            src="images/Guitarra.jpg"
+            alt="Guitarra Portuguesa moderne en gros plan"
+          />
+        </a>
+        <a href="#img4" class="zone-image-archive">
+          <img
+            src="images/L'instrument.jpg"
+            alt="Guitarrista jouant de la guitarra"
+          />
+        </a>
+      </div>
+
+      <div id="img1" class="lightbox">
+        <a href="#" class="close-btn">&times;</a>
+        <img src="images/instrument et musicien.jpg" alt="Agrandissement 1" />
+        <p class="copyright">
+          © 2025 — Projet sur le Fado | Archives : Instrument et musicien
+          traditionnel
+        </p>
+      </div>
+
+      <div id="img2" class="lightbox">
+        <a href="#" class="close-btn">&times;</a>
+        <img src="images/Instru.jpg" alt="Agrandissement 2" />
+        <p class="copyright">
+          © 2025 — Projet sur le Fado | Détails de la Guitarra Portuguesa
+        </p>
+      </div>
+
+      <div id="img3" class="lightbox">
+        <a href="#" class="close-btn">&times;</a>
+        <img src="images/Guitarra.jpg" alt="Agrandissement 3" />
+        <p class="copyright">
+          © 2025 — Projet sur le Fado | Gros plan sur la lutherie moderne
+        </p>
+      </div>
+
+      <div id="img4" class="lightbox">
+        <a href="#" class="close-btn">&times;</a>
+        <img src="images/L'instrument.jpg" alt="Agrandissement 4" />
+        <p class="copyright">
+          © 2025 — Projet sur le Fado | L'art du toucher : le Guitarrista
+        </p>
+      </div>
+    </main>
+
+    <footer>
+      <p>© 2025 — Projet sur le Fado | Réalisé dans le cadre universitaire</p>
+    </footer>
+  </body>
+</html>
